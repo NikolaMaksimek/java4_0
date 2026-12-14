@@ -2,15 +2,6 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.Scanner;
 
-/*
-Kod bazowy programu Commit4_0:
-- Program dodaje do prostej bazy danych (pliku db.txt) dane odnośnie Studentów.
-- Studenci dodawani są w klasie Main.
-- Wszyscy studenci są wypisywani na końcu klasy Main.
-- Klasa Service obsługuje odczyt i zapis do pliku bazy danych.
-- Klasa Student reprezentuje pojedynczego studenta (Imię, Wiek).
-*/
-
 public class Main {
     public static void main(String[] args) throws IOException {
         Scanner scanner = new Scanner(System.in);
@@ -33,11 +24,17 @@ public class Main {
                     System.out.println("Podaj wiek studenta:");
                     int age = scanner.nextInt();
                     scanner.nextLine();
+                    System.out.println("Podaj date urodzenia studenta (np. RRRR-MM-DD):");
+                    String birthDate = scanner.nextLine();
 
-                    service.addStudent(new Student(name, age));
+                    service.addStudent(new Student(name, age, birthDate));
                     System.out.println("Dodano studenta, powrót do menu\n");
                     break;
                 case 2:
+                    Collection<Student> studentsList = service.getStudents();
+                    for (Student current : studentsList) {
+                        System.out.println(current.ToString());
+                    }
                     System.out.println("Wypisano wszystkich studentów, powrót do menu\n");
                     break;
                 case 0:
@@ -52,5 +49,7 @@ public class Main {
         for (Student current : students) {
             System.out.println(current.ToString());
         }
+        
+        scanner.close();
     }
 }

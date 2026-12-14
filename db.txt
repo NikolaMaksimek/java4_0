@@ -6,3 +6,9 @@ Kornelia 23
 Lola 24
 Kacper 23
 Nikola  28
+laura 23
+kuba 23
+olek 34
+jwfj 65
+kolek 23
+nikola 34 2000-10-10
