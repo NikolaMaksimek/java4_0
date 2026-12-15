@@ -26,6 +26,9 @@ public class Service {
             if (line == null) {
                 break;
             }
+            if (line.trim().isEmpty()) {
+                continue;
+            }
             ret.add(Student.Parse(line));
         }
         reader.close();
@@ -35,10 +38,35 @@ public class Service {
     public Student findStudentByName(String name) throws IOException {
         Collection<Student> students = this.getStudents();
         for (Student current : students) {
-            if (current.GetName().equals(name)) {
+            if (current.GetName().equalsIgnoreCase(name)) {
                 return current;
             }
         }
         return null;
+    }
+
+    public boolean removeStudent(String name) throws IOException {
+        Collection<Student> students = this.getStudents();
+        var remainingStudents = new ArrayList<Student>();
+        boolean removed = false;
+
+        for (Student current : students) {
+            if (current.GetName().equalsIgnoreCase(name)) {
+                removed = true;
+            } else {
+                remainingStudents.add(current);
+            }
+        }
+
+        // Nadpisujemy plik db.txt (parametr false oznacza tryb nadpisywania)
+        var f = new FileWriter("db.txt", false);
+        var b = new BufferedWriter(f);
+        for (Student current : remainingStudents) {
+            b.write(current.ToString());
+            b.newLine();
+        }
+        b.close();
+
+        return removed;
     }
 }
