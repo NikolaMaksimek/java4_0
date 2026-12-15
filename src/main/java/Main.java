@@ -12,6 +12,7 @@ public class Main {
             System.out.println("Opcje:");
             System.out.println("Aby dodać studenta wpisz 1.");
             System.out.println("Aby wypisać wszystkich studentów wpisz 2.");
+            System.out.println("Aby wyszukać studenta po imieniu wpisz 3.");
             System.out.println("Aby wyjsc 0.");
 
             int userChoice = scanner.nextInt();
@@ -37,6 +38,16 @@ public class Main {
                     }
                     System.out.println("Wypisano wszystkich studentów, powrót do menu\n");
                     break;
+                case 3:
+                    System.out.println("Podaj imie szukanego studenta:");
+                    String searchName = scanner.nextLine();
+                    Student foundStudent = service.findStudentByName(searchName);
+                    if (foundStudent != null) {
+                        System.out.println("Znaleziono: " + foundStudent.ToString() + "\n");
+                    } else {
+                        System.out.println("Nie znaleziono studenta o podanym imieniu.\n");
+                    }
+                    break;
                 case 0:
                     System.out.println("Zegnaj!");
                     shouldContinue = false;
@@ -49,7 +60,7 @@ public class Main {
         for (Student current : students) {
             System.out.println(current.ToString());
         }
-        
+
         scanner.close();
     }
 }
